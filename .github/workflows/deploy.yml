@@ -21,7 +21,7 @@ jobs:
         run: docker build -t ghcr.io/byronmoreno/ejemplo-tendencias-ghcr:1.0.0 .
 
       - name: Iniciar sesión en GitHub Container Registry (GHCR)
-        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+        run: echo "${{ secrets.GHCR_PATH }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
       - name: Subir la imagen Docker versión 1.0.0 a GHCR
         run: docker push ghcr.io/byronmoreno/ejemplo-tendencias-ghcr:1.0.0

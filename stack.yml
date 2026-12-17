@@ -1,0 +1,54 @@
+version: '3.9'
+
+services:
+  tendecias:
+    image: ghcr.io/byronmoreno/ejemplo-tendencias-ghcr:1.0.0
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=ghcr
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+      - SECRET_KEY=clave-secreta-ghcr
+      - FLASK_PORT=5000
+      - FLASK_DEBUG=False
+    networks:
+      - traefik-public
+      - internal
+    deploy:
+      replicas: 1
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.tendecias.entrypoints=http"
+        - "traefik.http.routers.tendecias.rule=Host(`tendecias.byronrm.com`)"
+        - "traefik.http.middlewares.tendecias-https-redirect.redirectscheme.scheme=https"
+        - "traefik.http.routers.tendecias.middlewares=tendecias-https-redirect"
+        - "traefik.http.routers.tendecias-secure.entrypoints=https"
+        - "traefik.http.routers.tendecias-secure.rule=Host(`tendecias.byronrm.com`)"
+        - "traefik.http.routers.tendecias-secure.tls=true"
+        - "traefik.http.routers.tendecias-secure.tls.certresolver=http"
+        - "traefik.http.routers.tendecias-secure.service=tendecias"
+        - "traefik.http.services.tendecias.loadbalancer.server.port=5000"
+        - "traefik.docker.network=traefik-public"
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=ghcr
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - internal
+    deploy:
+      replicas: 1
+
+networks:
+  traefik-public:
+    external: true
+  internal:
+    driver: overlay
+
+volumes:
+  postgres_data:

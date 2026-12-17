@@ -1,0 +1,24 @@
+# Entorno virtual y caché de Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Secretos y variables locales
+.env
+.env.example
+secrets.secret
+*.secret
+
+# Control de versiones y CI/CD
+.git/
+.gitignore
+.github/
+
+# Archivos de despliegue y scripts locales
+stack*.yml
+upload-secrets.ps1
+Dockerfile
+.dockerignore

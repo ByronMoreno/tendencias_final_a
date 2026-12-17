@@ -1,0 +1,7 @@
+winget install --id GitHub.cli
+
+cd D:\YAVIRAC\ejemplo-tendencias-ghcr
+
+gh auth login
+
+powershell -ExecutionPolicy Bypass -File .\upload-secrets.ps1

@@ -1,0 +1,14 @@
+# Entorno virtual
+venv/
+.venv/
+
+# Variables de entorno y credenciales
+.env
+secrets.secret
+*.secret
+
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
